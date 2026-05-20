@@ -1,0 +1,240 @@
+// Version: 1.0.0
+type AnswerNote__722439955 =
+  {
+    batchName : Text;
+    courseCategory : Text;
+    description : Text;
+    downloadCount : Nat;
+    fileName : Text;
+    fileSize : Nat;
+    fileUrl : Text;
+    id : Text;
+    title : Text;
+    topicsCovered : Text;
+    uploadedAt : Int
+  };
+type ArticleCategory__353593974 =
+  {#Defence; #Economy; #General; #Politics; #Sports};
+type Article__440834754 =
+  {
+    category : ArticleCategory__353593974;
+    content : Text;
+    date : Text;
+    description : Text;
+    id : Text;
+    title : Text
+  };
+type CourseCategory__296157098 =
+  {#Defence; #Physical; #Police; #Railway; #SSC; #Subject};
+type Course__321233390 =
+  {
+    batchStartDate : Text;
+    category : CourseCategory__296157098;
+    description : Text;
+    durationWeeks : ?Nat;
+    examTags : [Text];
+    id : Text;
+    isFree : Bool;
+    isTeacherUploaded : Bool;
+    level : Text;
+    modules : [Text];
+    originalPrice : Nat;
+    price : Nat;
+    subcategory : Text;
+    subtitle : Text;
+    teacherName : Text;
+    thumbnailUrl : Text;
+    title : Text;
+    uploadedAt : Int
+  };
+type DailyCount__573138005 = {count : Nat; date : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Ebook__145064856 =
+  {
+    author : Text;
+    category : Text;
+    description : Text;
+    downloadCount : Nat;
+    fileName : Text;
+    fileSize : Nat;
+    fileUrl : Text;
+    id : Text;
+    subject : Text;
+    tags : [Text];
+    title : Text;
+    uploadedAt : Int
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NoteSubject__974649031 = {#English; #GKGS; #Maths; #Reasoning};
+type Note__1063160515 =
+  {
+    chapter : Text;
+    fileSize : Text;
+    fileUrl : Text;
+    id : Text;
+    subject : NoteSubject__974649031;
+    title : Text;
+    uploadDate : Text
+  };
+type PaymentStatus__296016569 = {#Approved; #Pending; #Rejected};
+type Payment__149302498 =
+  {
+    amount : Nat;
+    courseId : Text;
+    id : Text;
+    screenshotUrl : Text;
+    status : PaymentStatus__296016569;
+    submittedAt : Int;
+    upiId : Text;
+    userId : Text
+  };
+type Question__705387906 =
+  {
+    correctOptionIndex : Nat;
+    explanation : Text;
+    id : Text;
+    options : [Text];
+    questionText : Text;
+    testId : Text
+  };
+type SamplePaper__56163047 =
+  {
+    description : Text;
+    downloadCount : Nat;
+    examCategory : Text;
+    fileName : Text;
+    fileSize : Text;
+    fileUrl : Text;
+    id : Text;
+    subject : Text;
+    title : Text;
+    uploadedAt : Int;
+    year : Text
+  };
+type TestResult__168438620 =
+  {
+    completedAt : Int;
+    score : Nat;
+    testId : Text;
+    timeTaken : Nat;
+    totalQuestions : Nat;
+    userId : Text;
+    userName : Text
+  };
+type TestSeries__883561427 =
+  {
+    category : Text;
+    duration : Nat;
+    id : Text;
+    price : Nat;
+    subtitle : Text;
+    thumbnailUrl : Text;
+    title : Text;
+    totalQuestions : Nat
+  };
+type VideoLesson__955881965 =
+  {
+    description : Text;
+    duration : Text;
+    fileName : Text;
+    fileSize : Nat;
+    fileUrl : Text;
+    id : Text;
+    instructorName : Text;
+    level : Text;
+    scheduledAt : Int;
+    subject : Text;
+    title : Text;
+    uploadedAt : Int;
+    viewCount : Nat
+  };
+actor {
+  stable answerNotes :
+    {
+      var root : Node__46230540<Text, AnswerNote__722439955>;
+      var size : Nat__490723111
+    };
+  stable articles :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Article__440834754]];
+      var elementIndex : Nat__490723111
+    };
+  stable courseIdCounter : {var value : Nat};
+  stable courses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Course__321233390]];
+      var elementIndex : Nat__490723111
+    };
+  stable ebooks :
+    {
+      var root : Node__46230540<Text, Ebook__145064856>;
+      var size : Nat__490723111
+    };
+  stable enrollments :
+    {
+      var root : Node__46230540<Text, List__415060402<Text>>;
+      var size : Nat__490723111
+    };
+  stable notes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Note__1063160515]];
+      var elementIndex : Nat__490723111
+    };
+  stable payments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Payment__149302498]];
+      var elementIndex : Nat__490723111
+    };
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Question__705387906]];
+      var elementIndex : Nat__490723111
+    };
+  stable quotaCounts :
+    {
+      var root : Node__46230540<Text, DailyCount__573138005>;
+      var size : Nat__490723111
+    };
+  stable samplePapers :
+    {
+      var root : Node__46230540<Text, SamplePaper__56163047>;
+      var size : Nat__490723111
+    };
+  stable teacherPrincipal : {var value : ?Principal};
+  stable testResults :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TestResult__168438620]];
+      var elementIndex : Nat__490723111
+    };
+  stable tests :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TestSeries__883561427]];
+      var elementIndex : Nat__490723111
+    };
+  stable videos :
+    {
+      var root : Node__46230540<Text, VideoLesson__955881965>;
+      var size : Nat__490723111
+    }
+};

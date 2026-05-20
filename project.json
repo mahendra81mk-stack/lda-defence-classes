@@ -1,0 +1,27 @@
+{
+  "overview": "LDA Defence Classes is a comprehensive defence and government exam preparation platform inspired by top Indian edtechs like Winners Institute. Built for 18+ exams including Army GD, SSC GD, Air Force, Navy, NDA, BSF, CRPF, and more — all taught by Mahendra Sir (ex-retired Army officer). Features 10 batch groups, AI-powered test generation, student dashboard, video classes, downloadable notes, job alerts, quiz section, previous year papers, and UPI payment integration.",
+  "features": [
+    "Winners Institute-style top navigation with 10 sections",
+    "Course cards with discounted pricing and View Details CTA",
+    "Category filter tabs for 11 exam groups",
+    "Stats bar on home page (students, selections, courses, exams)",
+    "Previous Year Papers page with exam-wise download",
+    "Job Alerts page with defence and govt vacancies",
+    "Daily Quiz section with 5-minute timer and instant results",
+    "AI-powered test generator for all 18 exams",
+    "Student performance dashboard with weak topic detection",
+    "WhatsApp support and UPI payment integration"
+  ],
+  "category": "education",
+  "tags": [
+    "defence-exams",
+    "army-preparation",
+    "ssc-gd",
+    "nda",
+    "mock-tests",
+    "indian-edtech",
+    "exam-preparation",
+    "lda-defence-classes"
+  ],
+  "last_updated": "2026-04-18T11:00:57.483Z"
+}

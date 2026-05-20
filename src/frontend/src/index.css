@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Space Grotesk", monospace;
+    --radius: 0.5rem;
+
+    --background: 0.98 0 0;
+    --foreground: 0.1 0 0;
+    --card: 0.99 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.37 0.12 139;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.0 0 0;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.74 0.16 66;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.37 0.12 139;
+
+    --chart-1: 0.55 0.22 25;
+    --chart-2: 0.37 0.12 139;
+    --chart-3: 0.74 0.16 66;
+    --chart-4: 0.65 0.18 40;
+    --chart-5: 0.5 0.15 35;
+
+    --sidebar: 0.37 0.12 139;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.98 0 0;
+    --sidebar-primary-foreground: 0.37 0.12 139;
+    --sidebar-accent: 0.74 0.16 66;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.32 0.08 139;
+    --sidebar-ring: 0.74 0.16 66;
+  }
+
+  .dark {
+    --background: 0.14 0.08 139;
+    --foreground: 0.95 0 0;
+    --card: 0.96 0.01 50;
+    --card-foreground: 0.15 0 0;
+    --popover: 0.97 0.01 50;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.32 0.09 139;
+    --primary-foreground: 0.95 0 0;
+
+    --secondary: 0.05 0 0;
+    --secondary-foreground: 0.92 0 0;
+    --muted: 0.88 0.01 50;
+    --muted-foreground: 0.45 0 0;
+
+    --accent: 0.82 0.18 66;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.62 0.23 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.92 0.01 50;
+    --input: 0.96 0.01 50;
+    --ring: 0.82 0.18 66;
+
+    --chart-1: 0.62 0.23 25;
+    --chart-2: 0.32 0.09 139;
+    --chart-3: 0.82 0.18 66;
+    --chart-4: 0.72 0.15 40;
+    --chart-5: 0.58 0.16 35;
+
+    --sidebar: 0.32 0.09 139;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.82 0.18 66;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.82 0.18 66;
+    --sidebar-accent-foreground: 0.15 0 0;
+    --sidebar-border: 0.88 0.01 50;
+    --sidebar-ring: 0.82 0.18 66;
+
+    --trust-badge: 0.32 0.09 139;
+    --trust-badge-foreground: 0.95 0 0;
+    --premium-tier: 0.96 0.01 50;
+    --premium-tier-foreground: 0.15 0 0;
+    --ai-accent: 0.65 0.1 280;
+    --ai-accent-foreground: 0.15 0 0;
+    --success-highlight: 0.7 0.15 142;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-primary {
+    @apply px-4 py-2.5 bg-accent text-accent-foreground font-semibold rounded-md hover:opacity-90 transition-smooth;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 bg-secondary text-secondary-foreground font-semibold rounded-md border border-border hover:bg-muted transition-smooth;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2.5 border border-border text-foreground hover:bg-muted rounded-md transition-smooth;
+  }
+
+  .card-base {
+    @apply bg-card text-card-foreground rounded-lg border border-border shadow-subtle hover:shadow-elevated transition-smooth;
+  }
+
+  .badge-premium {
+    @apply inline-block px-3 py-1.5 bg-accent text-accent-foreground text-xs font-bold rounded-full;
+  }
+
+  .card-testimonial {
+    @apply bg-card text-card-foreground rounded-lg border border-border p-4 md:p-6 shadow-subtle hover:shadow-elevated transition-smooth;
+  }
+
+  .badge-trust {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-primary/20 text-accent;
+  }
+
+  .card-premium-tier {
+    @apply bg-card border-2 border-accent/40 rounded-lg p-6 relative overflow-hidden shadow-elevated;
+  }
+
+  .ai-chat-bubble {
+    @apply bg-muted/40 border border-border rounded-lg p-4 mb-3;
+  }
+
+  .success-banner {
+    @apply bg-emerald-600/20 border-l-4 border-accent text-accent-foreground p-4 rounded-r-lg;
+  }
+
+  .feature-section-divider {
+    @apply border-t border-border my-12 md:my-16;
+  }
+
+  .text-heading-1 {
+    @apply text-3xl md:text-4xl font-display font-bold text-foreground;
+  }
+
+  .text-heading-2 {
+    @apply text-2xl md:text-3xl font-display font-bold text-foreground;
+  }
+
+  .text-heading-3 {
+    @apply text-lg md:text-xl font-display font-bold text-foreground;
+  }
+
+  .input-base {
+    @apply w-full px-3 py-2 border border-input rounded-md bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+  }
+
+  .timer-badge {
+    @apply inline-flex items-center gap-1 px-3 py-1.5 bg-destructive/10 text-destructive font-mono font-bold rounded-md text-sm;
+  }
+
+  .question-palette {
+    @apply grid grid-cols-6 gap-1 sm:gap-2 md:flex md:flex-wrap;
+  }
+
+  .palette-item {
+    @apply w-8 h-8 md:w-9 md:h-9 flex items-center justify-center text-xs font-bold rounded-md cursor-pointer transition-all hover:scale-105;
+  }
+
+  .palette-answered {
+    @apply bg-green-500/80 text-white;
+  }
+
+  .palette-unanswered {
+    @apply bg-red-500/80 text-white;
+  }
+
+  .palette-marked {
+    @apply bg-yellow-500/80 text-black;
+  }
+
+  .palette-unvisited {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .grid-cols-auto-fit {
+    @apply grid auto-cols-fr grid-flow-dense;
+  }
+
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    @apply px-4 py-2 rounded-full border-2 border-border text-sm font-medium transition-smooth cursor-pointer text-foreground hover:border-accent/50;
+  }
+
+  .filter-pill-active {
+    @apply bg-accent text-accent-foreground border-accent;
+  }
+
+  .price-display {
+    @apply flex items-center gap-2;
+  }
+
+  .price-current {
+    @apply text-lg font-bold text-accent;
+  }
+
+  .price-original {
+    @apply text-sm text-muted-foreground line-through;
+  }
+
+  .discount-badge {
+    @apply inline-flex items-center px-2 py-1 bg-destructive text-destructive-foreground text-xs font-bold rounded-md;
+  }
+}

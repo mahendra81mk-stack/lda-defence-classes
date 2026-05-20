@@ -1,0 +1,317 @@
+type VideoLessonInput = 
+ record {
+   description: text;
+   duration: text;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   instructorName: text;
+   level: text;
+   scheduledAt: int;
+   subject: text;
+   title: text;
+ };
+type VideoLesson = 
+ record {
+   description: text;
+   duration: text;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   id: text;
+   instructorName: text;
+   level: text;
+   scheduledAt: int;
+   subject: text;
+   title: text;
+   uploadedAt: int;
+   viewCount: nat;
+ };
+type TestSeries = 
+ record {
+   category: text;
+   duration: nat;
+   id: text;
+   price: nat;
+   subtitle: text;
+   thumbnailUrl: text;
+   title: text;
+   totalQuestions: nat;
+ };
+type TestResult = 
+ record {
+   completedAt: int;
+   score: nat;
+   testId: text;
+   timeTaken: nat;
+   totalQuestions: nat;
+   userId: text;
+   userName: text;
+ };
+type SamplePaperInput = 
+ record {
+   description: text;
+   examCategory: text;
+   fileName: text;
+   fileSize: text;
+   fileUrl: text;
+   subject: text;
+   title: text;
+   year: text;
+ };
+type SamplePaper = 
+ record {
+   description: text;
+   downloadCount: nat;
+   examCategory: text;
+   fileName: text;
+   fileSize: text;
+   fileUrl: text;
+   id: text;
+   subject: text;
+   title: text;
+   uploadedAt: int;
+   year: text;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type QuotaStatus = 
+ record {
+   isPremium: bool;
+   limit: nat;
+   resetsAt: text;
+   used: nat;
+ };
+type Question = 
+ record {
+   correctOptionIndex: nat;
+   explanation: text;
+   id: text;
+   options: vec text;
+   questionText: text;
+   testId: text;
+ };
+type NoteSubject = 
+ variant {
+   English;
+   GKGS;
+   Maths;
+   Reasoning;
+ };
+type Note = 
+ record {
+   chapter: text;
+   fileSize: text;
+   fileUrl: text;
+   id: text;
+   subject: NoteSubject;
+   title: text;
+   uploadDate: text;
+ };
+type LeaderboardEntry = 
+ record {
+   completedAt: int;
+   rank: nat;
+   score: nat;
+   testId: text;
+   timeTaken: nat;
+   totalQuestions: nat;
+   userId: text;
+   userName: text;
+ };
+type EbookInput = 
+ record {
+   author: text;
+   category: text;
+   description: text;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   subject: text;
+   tags: vec text;
+   title: text;
+ };
+type Ebook = 
+ record {
+   author: text;
+   category: text;
+   description: text;
+   downloadCount: nat;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   id: text;
+   subject: text;
+   tags: vec text;
+   title: text;
+   uploadedAt: int;
+ };
+type CourseInput = 
+ record {
+   batchStartDate: text;
+   category: text;
+   description: text;
+   durationWeeks: nat;
+   examTags: vec text;
+   level: text;
+   originalPrice: nat;
+   price: nat;
+   subtitle: text;
+   thumbnailUrl: text;
+   title: text;
+ };
+type CourseCategory = 
+ variant {
+   Defence;
+   Physical;
+   Police;
+   Railway;
+   SSC;
+   Subject;
+ };
+type Course = 
+ record {
+   batchStartDate: text;
+   category: CourseCategory;
+   description: text;
+   durationWeeks: opt nat;
+   examTags: vec text;
+   id: text;
+   isFree: bool;
+   isTeacherUploaded: bool;
+   level: text;
+   modules: vec text;
+   originalPrice: nat;
+   price: nat;
+   subcategory: text;
+   subtitle: text;
+   teacherName: text;
+   thumbnailUrl: text;
+   title: text;
+   uploadedAt: int;
+ };
+type ArticleCategory = 
+ variant {
+   Defence;
+   Economy;
+   General;
+   Politics;
+   Sports;
+ };
+type Article = 
+ record {
+   category: ArticleCategory;
+   content: text;
+   date: text;
+   description: text;
+   id: text;
+   title: text;
+ };
+type AnswerNoteInput = 
+ record {
+   batchName: text;
+   courseCategory: text;
+   description: text;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   title: text;
+   topicsCovered: text;
+ };
+type AnswerNote = 
+ record {
+   batchName: text;
+   courseCategory: text;
+   description: text;
+   downloadCount: nat;
+   fileName: text;
+   fileSize: nat;
+   fileUrl: text;
+   id: text;
+   title: text;
+   topicsCovered: text;
+   uploadedAt: int;
+ };
+service : {
+  addAnswerNote: (input: AnswerNoteInput) ->
+   (variant {
+      err: text;
+      ok: AnswerNote;
+    });
+  addCourse: (input: CourseInput) -> (variant {
+                                        err: text;
+                                        ok: Course;
+                                      });
+  addEbook: (input: EbookInput) -> (variant {
+                                      err: text;
+                                      ok: Ebook;
+                                    });
+  addSamplePaper: (input: SamplePaperInput) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  addVideo: (input: VideoLessonInput) -> (variant {
+                                            err: text;
+                                            ok: text;
+                                          });
+  deleteAnswerNote: (id: text) -> (variant {
+                                     err: text;
+                                     ok: bool;
+                                   });
+  deleteCourse: (courseId: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  deleteVideo: (id: text) -> (variant {
+                                err: text;
+                                ok: bool;
+                              });
+  generateAITest: (exam: text, subject: text, difficulty: text, count: 
+   nat, userId: text) -> (variant {
+                            err: text;
+                            ok: vec Question;
+                          });
+  getAITestQuota: (userId: text) -> (QuotaStatus) query;
+  getAllCourses: () -> (vec Course) query;
+  getAllNotes: () -> (vec Note) query;
+  getAnswerNote: (id: text) -> (opt AnswerNote) query;
+  getAnswerNotes: () -> (vec AnswerNote) query;
+  getCourseById: (id: text) -> (opt Course) query;
+  getCourses: (category: text) -> (vec Course) query;
+  getCurrentAffairs: () -> (vec Article) query;
+  getCurrentAffairsByCategory: (category: text) -> (vec Article) query;
+  getEbooks: () -> (vec Ebook) query;
+  getEbooksByCategory: (category: text) -> (vec Ebook) query;
+  getLeaderboard: (testId: text) -> (vec LeaderboardEntry) query;
+  getNotesBySubject: (subject: text) -> (vec Note) query;
+  getQuestions: (testId: text) -> (vec Question) query;
+  getSamplePapers: () -> (vec SamplePaper) query;
+  getSamplePapersByExam: (examCategory: text) -> (vec SamplePaper) query;
+  getTeacherCourses: () -> (vec Course) query;
+  getTeacherPrincipal: () -> (opt text) query;
+  getTestById: (id: text) -> (opt TestSeries) query;
+  getTestSeries: () -> (vec TestSeries) query;
+  getUserEnrolledCourses: (userId: text) -> (vec text) query;
+  getUserResults: (userId: text) -> (vec TestResult) query;
+  getVideo: (id: text) -> (opt VideoLesson) query;
+  getVideos: () -> (vec VideoLesson) query;
+  getVideosBySubject: (subject: text) -> (vec VideoLesson) query;
+  incrementAnswerNoteDownload: (id: text) -> ();
+  incrementDownloadCount: (paperId: text) -> ();
+  incrementEbookDownload: (id: text) -> ();
+  incrementVideoView: (id: text) -> ();
+  isTeacher: () -> (bool);
+  setTeacherPrincipal: () -> (variant {
+                                err: text;
+                                ok: text;
+                              });
+  submitPayment: (userId: text, courseId: text, amount: nat, screenshotUrl:
+   text) -> (Result);
+  submitTestResult: (userId: text, userName: text, testId: text, score: 
+   nat, totalQuestions: nat, timeTaken: nat) -> ();
+  trackDownload: (id: text) -> (bool);
+}
